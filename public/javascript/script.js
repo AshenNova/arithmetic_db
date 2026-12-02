@@ -9951,8 +9951,9 @@ function updateProblems() {
       workingContainer.classList.add("hidden");
       // END CHANGE DISPLAY
       let holdingNum = p.numOne;
+      const text = ["first common multiple", "lowest common multiple"][genNumbers(2)]
       displayProblem.innerHTML = `
-      What is the first common multiple of ${p.numOne} and ${p.numTwo}?</p>
+      What is the ${text} of ${p.numOne} and ${p.numTwo}?</p>
       What is its ${multiplePos} common multiple?
       `;
       while (holdingNum % p.numTwo != 0) {
