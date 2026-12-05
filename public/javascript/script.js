@@ -9951,7 +9951,9 @@ function updateProblems() {
       workingContainer.classList.add("hidden");
       // END CHANGE DISPLAY
       let holdingNum = p.numOne;
-      const text = ["first common multiple", "lowest common multiple"][genNumbers(2)]
+      const text = ["first common multiple", "lowest common multiple"][
+        genNumbers(2)
+      ];
       displayProblem.innerHTML = `
       What is the ${text} of ${p.numOne} and ${p.numTwo}?</p>
       What is its ${multiplePos} common multiple?
@@ -31732,7 +31734,7 @@ function buttonLevelSetting() {
 
     case "Level 4.01":
       level = "4.01";
-      scoreNeeded = 30;
+      scoreNeeded = 20;
       document.querySelector("#user-input").setAttribute("max", "100000");
       break;
 
