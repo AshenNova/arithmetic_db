@@ -21185,6 +21185,7 @@ function handleSubmit(e) {
         p.numFour = p.numOne * p.numThree + p.numTwo;
         if (p.numThree != arr[0]) {
           correctAnswer = `${p.numOne} ${p.numTwo}/${p.numThree}=${p.numFour}/${p.numThree}`;
+          correctAnswerTwo = `${p.numFour}/${p.numThree}`;
         } else if (p.numTwo == 1) {
           p.numFour = p.numOne * p.numThree + p.numTwo;
           correctAnswer = p.numFour + "/" + p.numThree;
@@ -21204,6 +21205,9 @@ function handleSubmit(e) {
           correctAnswer = `${p.numOne} ${arr[0]}/${arr[1]}=${p.numOne} ${
             p.numTwo % p.numThree
           }/${p.numThree}`;
+          correctAnswerTwo = `${p.numOne} ${p.numTwo % p.numThree}/${
+            p.numThree
+          }`;
         } else {
           correctAnswer =
             p.numOne + " " + (p.numTwo % p.numThree) + "/" + p.numThree;
