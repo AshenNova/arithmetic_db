@@ -16475,15 +16475,35 @@ How many items are there in each bag?
         p.numOne = (genNumbers(5) + 1) * 2;
         p.numTwo = (genNumbers(5) + 1) * 2;
       }
-      displayProblem.innerHTML = `
-      ${p.objectOne} and ${p.objectTwo} has ${p.numOne + p.numTwo} sweets.</br>
-      ${p.objectOne} has ${Math.abs(p.numOne - p.numTwo)} ${
-        p.numOne > p.numTwo ? "more" : "less"
-      } sweets than ${p.objectTwo}.</br>
-      How many sweets does ${
-        p.rollAnswer == 0 ? `${p.objectOne}` : `${p.objectTwo}`
-      } have?
-      `;
+      const questionType = genNumbers(2);
+      // const questionType = 1;
+      if (questionType == 0) {
+        displayProblem.innerHTML = `
+        ${p.objectOne} and ${p.objectTwo} has ${
+          p.numOne + p.numTwo
+        } sweets.</br>
+        ${p.objectOne} has ${Math.abs(p.numOne - p.numTwo)} ${
+          p.numOne > p.numTwo ? "more" : "less"
+        } sweets than ${p.objectTwo}.</br>
+        How many sweets does ${
+          p.rollAnswer == 0 ? `${p.objectOne}` : `${p.objectTwo}`
+        } have?
+        `;
+      }
+      if (questionType == 1) {
+        let text;
+        if (p.rollAnswer == 0) {
+          p.numOne < p.numTwo ? (text = "smaller") : (text = "larger");
+        } else {
+          p.numOne < p.numTwo ? (text = "larger") : (text = "smaller");
+        }
+
+        displayProblem.innerHTML = `
+        Two numbers have a sum of ${p.numOne + p.numTwo} and </br>
+        a difference of ${Math.abs(p.numOne - p.numTwo)}.</br>
+        What is the ${text} number?
+        `;
+      }
     }
     if (
       setting == 2 ||
@@ -30046,7 +30066,8 @@ function genProblems() {
         objectTwo: ["X", "Y", "Z"][genNumbers(3)],
         numOne: (genNumbers(100) + 50) * 2,
         numTwo: (genNumbers(100) + 50) * 2,
-        rollAnswer: genNumbers(2),
+        // rollAnswer: genNumbers(2),
+        rollAnswer: 1,
         rollz: 1,
       };
     }
