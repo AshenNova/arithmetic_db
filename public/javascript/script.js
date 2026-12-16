@@ -5234,9 +5234,20 @@ function updateProblems() {
     if (p.numOne == p.numTwo) {
       p.numTwo += 1;
     }
+
     let lineOne = "";
     [p.numThree, p.numFour] = simplify(p.numThree, p.numFour);
     [p.numOne, p.numTwo] = simplify(p.numOne, p.numTwo);
+    if (
+      (p.firstVar == "fake" && p.secondVar == "fake" && p.operator == "-") ||
+      (p.firstVar == "real" && p.secondVar == "real" && p.operator == "-") ||
+      (p.firstVar == "fake" && p.secondVar == "whole" && p.operator == "-")
+    ) {
+      console.log("Negative result ❌");
+      const one = p.numOne / p.numTwo;
+      const two = p.numThree / p.numFour;
+      if (one < two) return updateCalc();
+    }
     let positive = ["bought", "received"][genNumbers(2)];
     let negative = ["sold", "gave away", "threw away"][genNumbers(3)];
     if (p.firstVar == "whole")
