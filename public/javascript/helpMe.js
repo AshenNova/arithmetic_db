@@ -1864,16 +1864,39 @@ export function helpMeFunc(level, state, setting) {
       <hr>
       `;
       secondCanvasHelp();
-      comparisonModelDifference(
-        [20, 50],
-        p.objectOne,
-        p.numOne,
-        p.objectTwo,
-        p.numTwo,
-        p.numOne + p.numTwo,
-        "yes",
-        "yes"
-      );
+      if (p.questionType == 0) {
+        comparisonModelDifference(
+          [20, 50],
+          p.objectOne,
+          p.numOne,
+          p.objectTwo,
+          p.numTwo,
+          p.numOne + p.numTwo,
+          "yes",
+          "yes"
+        );
+      } else {
+        let numOneText;
+        let numTwoText;
+        if (p.numOne > p.numTwo) {
+          numOneText = "L";
+          numTwoText = "S";
+        } else {
+          numOneText = "S";
+          numTwoText = "L";
+        }
+
+        comparisonModelDifference(
+          [20, 50],
+          numOneText,
+          p.numOne,
+          numTwoText,
+          p.numTwo,
+          p.numOne + p.numTwo,
+          "yes",
+          "yes"
+        );
+      }
     }
 
     if (setting == 2) {

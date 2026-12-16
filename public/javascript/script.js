@@ -16475,9 +16475,9 @@ How many items are there in each bag?
         p.numOne = (genNumbers(5) + 1) * 2;
         p.numTwo = (genNumbers(5) + 1) * 2;
       }
-      const questionType = genNumbers(2);
+      // const questionType = genNumbers(2);
       // const questionType = 1;
-      if (questionType == 0) {
+      if (p.questionType == 0) {
         displayProblem.innerHTML = `
         ${p.objectOne} and ${p.objectTwo} has ${
           p.numOne + p.numTwo
@@ -16490,7 +16490,7 @@ How many items are there in each bag?
         } have?
         `;
       }
-      if (questionType == 1) {
+      if (p.questionType == 1) {
         let text;
         if (p.rollAnswer == 0) {
           p.numOne < p.numTwo ? (text = "smaller") : (text = "larger");
@@ -30069,6 +30069,7 @@ function genProblems() {
         // rollAnswer: genNumbers(2),
         rollAnswer: 1,
         rollz: 1,
+        questionType: genNumbers(2),
       };
     }
     if (setting == 2) {
