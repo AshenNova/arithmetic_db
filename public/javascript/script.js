@@ -30066,8 +30066,7 @@ function genProblems() {
         objectTwo: ["X", "Y", "Z"][genNumbers(3)],
         numOne: (genNumbers(100) + 50) * 2,
         numTwo: (genNumbers(100) + 50) * 2,
-        // rollAnswer: genNumbers(2),
-        rollAnswer: 1,
+        rollAnswer: genNumbers(2),
         rollz: 1,
         questionType: genNumbers(2),
       };
