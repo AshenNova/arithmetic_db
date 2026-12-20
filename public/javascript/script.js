@@ -23359,8 +23359,17 @@ function handleSubmit(e) {
         let numerator =
           p.wholeOne * p.conversion +
           p.conversion * (p.numeratorOne / p.denominatorOne);
-
         correctAnswer = numerator;
+        // second answer
+        const whole = p.wholeOne * p.conversion;
+        const nume = p.numeratorOne * p.conversion;
+
+        const [remainder, denominator] = simplestForm([
+          nume % p.denominatorOne,
+          p.denominatorOne,
+        ]);
+        correctAnswerTwo = `${whole} ${remainder}/${denominator}`;
+        // console.log(remainder, denominator, correctAnswerTwo);
       }
       if (setting == 4) {
         let num = undefined;
